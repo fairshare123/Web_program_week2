@@ -3,393 +3,558 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dipika Aryal's Web Programming portfolio: weekly HTML, CSS and JavaScript assignments, API projects, forms and accessibility work.">
+    <meta name="author" content="Dipika Aryal">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
 
-    <title>Dipika Aryal | Web Development Portfolio</title>
+    <title>Dipika Aryal | Web Development</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
-        html {
-            scroll-behavior: smooth;
-        }
+    <link rel="stylesheet" href="css/style.css">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0fdfa;
-            color: #134e4a;
-        }
-
-        /* Navigation */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-
-            background: #0f766e;
-            padding: 18px 8%;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
-        }
-
-        .logo {
-            color: white;
-            font-size: 1.3rem;
-            font-weight: bold;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #99f6e4;
-        }
-
-        /* Hero */
-        .hero {
-            min-height: 75vh;
-
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-
-            text-align: center;
-            padding: 60px 20px;
-
-            background: linear-gradient(135deg, #ccfbf1, #f0fdfa);
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 7vw, 5rem);
-            color: #115e59;
-            margin-bottom: 15px;
-        }
-
-        .hero h2 {
-            font-size: 1.5rem;
-            color: #0f766e;
-            margin-bottom: 15px;
-        }
-
-        .hero p {
-            max-width: 650px;
-            color: #475569;
-            font-size: 1.1rem;
-            line-height: 1.7;
-        }
-
-        .hero-button {
-            margin-top: 30px;
-            padding: 14px 28px;
-
-            background: #0f766e;
-            color: white;
-
-            text-decoration: none;
-            border-radius: 30px;
-
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .hero-button:hover {
-            background: #115e59;
-            transform: translateY(-3px);
-        }
-
-        /* Main */
-        .container {
-            max-width: 1100px;
-            margin: auto;
-            padding: 70px 25px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: #115e59;
-        }
-
-        .section-description {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 40px;
-        }
-
-        /* Week cards */
-        .weeks {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .week-card {
-            background: white;
-            padding: 35px;
-            border-radius: 18px;
-
-            text-decoration: none;
-            color: #134e4a;
-
-            box-shadow: 0 8px 25px rgba(15, 118, 110, 0.12);
-
-            transition: 0.3s;
-            border: 2px solid transparent;
-        }
-
-        .week-card:hover {
-            transform: translateY(-8px);
-            border-color: #14b8a6;
-            box-shadow: 0 15px 30px rgba(15, 118, 110, 0.2);
-        }
-
-        .week-number {
-            display: inline-block;
-
-            background: #ccfbf1;
-            color: #0f766e;
-
-            padding: 7px 14px;
-            border-radius: 20px;
-
-            font-size: 0.85rem;
-            font-weight: bold;
-
-            margin-bottom: 15px;
-        }
-
-        .week-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-        }
-
-        .week-card p {
-            color: #64748b;
-            line-height: 1.6;
-        }
-
-        .arrow {
-            display: block;
-            margin-top: 20px;
-
-            color: #0f766e;
-            font-weight: bold;
-        }
-
-        /* About */
-        .about {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            margin-top: 70px;
-
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-        }
-
-        .about p {
-            color: #475569;
-            line-height: 1.8;
-            text-align: center;
-            max-width: 750px;
-            margin: auto;
-        }
-
-        /* Footer */
-        footer {
-            background: #134e4a;
-            color: white;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 30px;
-        }
-
-        footer p {
-            margin: 5px;
-        }
-
-        /* Mobile */
-        @media (max-width: 700px) {
-
-            nav {
-                padding: 15px 20px;
-            }
-
-            nav a {
-                margin-left: 10px;
-                font-size: 0.85rem;
-            }
-
-            .weeks {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                min-height: 65vh;
-            }
-
-            .about {
-                padding: 25px;
-            }
-        }
-    </style>
+    <!-- Apply the saved light/dark theme before the page draws, so it never flashes -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            const saved = localStorage.getItem("theme");
+            const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (error) {}
+    </script>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">Dipika's Portfolio</div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-        <div>
-            <a href="#home">Home</a>
-            <a href="#weeks">Weeks</a>
-            <a href="#about">About</a>
-        </div>
-    </nav>
+    <!-- ===== NAVIGATION ===== -->
 
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-
-        <h1>Hi, I'm Dipika 👋</h1>
-
-        <h2>Computer Engineering Student</h2>
-
-        <p>
-            Welcome to my Web Development journey!
-            This website contains the projects and tasks I have completed
-            while learning HTML, CSS, JavaScript and web development.
-        </p>
-
-        <a href="#weeks" class="hero-button">
-            Explore My Work ↓
-        </a>
-
-    </section>
-
-
-    <!-- Weeks -->
-    <main class="container" id="weeks">
-
-        <h2 class="section-title">My Web Development Work</h2>
-
-        <p class="section-description">
-            Choose a week to explore the projects and exercises I completed.
-        </p>
-
-
-        <div class="weeks">
-
-            <!-- Week 1 -->
-            <a href="week1/" class="week-card">
-
-                <span class="week-number">WEEK 01</span>
-
-                <h3>HTML Fundamentals</h3>
-
-                <p>
-                    My first steps into web development,
-                    learning the basics of HTML and webpage structure.
-                </p>
-
-                <span class="arrow">View Tasks →</span>
-
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="logo" href="#top" aria-label="Dipika Aryal, back to top">
+                <span class="logo-mark" aria-hidden="true">DA</span>
             </a>
 
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#journey">Journey</a></li>
+            </ul>
 
-            <!-- Week 2 -->
-            <a href="week2/" class="week-card">
+            <div class="nav-actions">
+                <button type="button" class="round-button" id="theme-toggle" aria-label="Switch to dark mode">
+                    <span class="theme-icon" aria-hidden="true">☾</span>
+                </button>
+                <button type="button" class="round-button menu-button" id="menu-button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu">
+                    <span aria-hidden="true">☰</span>
+                </button>
+            </div>
+        </nav>
+    </header>
 
-                <span class="week-number">WEEK 02</span>
 
-                <h3>CSS & Styling</h3>
+    <main id="main-content" tabindex="-1">
 
+        <!-- ===== 1. HERO ===== -->
+
+        <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="hero-inner">
+                <p class="hero-kicker">Computer Engineering Student · Gachon University</p>
+
+                <h1 class="hero-title" id="hero-title">
+                    <span class="line">Dipika</span>
+                    <span class="line"><em>Aryal</em></span>
+                </h1>
+
+                <div class="hero-bottom">
+                    <p class="hero-intro">
+                        Curious mind. Creative ideas.<br>
+                        Building things for the digital world.
+                    </p>
+                    <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+                </div>
+
+                <div class="badge" aria-hidden="true">
+                    <svg class="badge-text" viewBox="0 0 200 200">
+                        <defs><path id="circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+                        <text><textPath href="#circle" textLength="500" lengthAdjust="spacing">DIPIKA ARYAL · COMPUTER ENGINEERING · GACHON UNIVERSITY · </textPath></text>
+                    </svg>
+                    <span class="badge-core">DA</span>
+                </div>
+
+                <a class="scroll-hint" href="#about">
+                    <span class="scroll-line" aria-hidden="true"></span>
+                    Scroll
+                </a>
+            </div>
+
+            <div class="marquee">
+                <p class="visually-hidden">Skills: HTML, CSS, JavaScript, React, Node.js and SQL.</p>
+                <div class="marquee-track" aria-hidden="true">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>SQL</span>
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Node.js</span><span>SQL</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ===== 2. ABOUT ===== -->
+
+        <section class="section about" id="about" aria-labelledby="about-title">
+            <div class="about-photo" data-reveal>
+                <span class="photo-block" aria-hidden="true"></span>
+                <img src="images/profile.jpg" alt="Portrait of Dipika Aryal" width="320" height="320">
+            </div>
+
+            <div class="about-text" data-reveal>
+                <p class="section-label">About me</p>
+                <h2 class="section-title" id="about-title">Hi, I'm <em>Dipika.</em></h2>
+
+                <p class="lead">
+                    I'm a second-year Computer Engineering student at Gachon University,
+                    currently in my 4th semester.
+                </p>
                 <p>
-                    Exploring CSS, layouts, colors, spacing,
-                    positioning and responsive webpage design.
+                    My web development journey started in my Web Programming course with simple
+                    HTML pages. Week by week I moved on to CSS, JavaScript, APIs and, most recently,
+                    React. I like building things that are simple, useful and easy for everyone to use.
+                </p>
+                <p>
+                    Outside of web pages, I enjoy paintings, and I also like writing SQL queries.
                 </p>
 
-                <span class="arrow">View Tasks →</span>
+                <dl class="facts">
+                    <div><dt>Studying</dt><dd>Computer Engineering</dd></div>
+                    <div><dt>University</dt><dd>Gachon University</dd></div>
+                    <div><dt>Year</dt><dd>2nd year, 4th semester</dd></div>
+                    <div><dt>Into</dt><dd>Paintings and SQL</dd></div>
+                </dl>
+            </div>
+        </section>
 
-            </a>
+
+        <!-- ===== 3. PROJECTS ===== -->
+
+        <section class="section work" id="work" aria-labelledby="work-title">
+            <div class="section-head" data-reveal>
+                <p class="section-label">Selected work</p>
+                <h2 class="section-title" id="work-title">Things I've <em>built.</em></h2>
+            </div>
+
+            <div class="projects">
+
+            <article data-reveal class="project feature">
+                <div class="project-art" aria-hidden="true">
+                    <span class="art-num">01</span>
+                    <span class="art-word">Split it.</span><span class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1.5"/><path d="M6 6V4h12v2"/></svg></span>
+                </div>
+                <div class="project-info">
+                    <p class="project-num">01</p>
+                    <h3>FairShare</h3>
+                    <p class="project-desc">A group expense-splitting app. Create groups, split costs equally or by amount, percentage or shares, see who owes whom, and record settlements.</p>
+                    <ul class="tags" aria-label="Built with"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
+                    <div class="project-links">
+                        <a class="link-pill" href="https://github.com/fairshare123/FairShare">GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </article>
+
+            <article data-reveal class="project tall">
+                <div class="project-art" aria-hidden="true">
+                    <span class="art-num">02</span>
+                    <span class="art-word">Add to cart</span><span class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L22 7H6"/></svg></span>
+                </div>
+                <div class="project-info">
+                    <p class="project-num">02</p>
+                    <h3>Campus Corner Shop</h3>
+                    <p class="project-desc">My Week 12 React shopping cart. Add products, change quantities with + and −, and the total updates from state.</p>
+                    <ul class="tags" aria-label="Built with"><li>React</li><li>useState</li><li>CSS</li></ul>
+                    <div class="project-links">
+                        <a class="link-pill solid" href="https://fairshare123.github.io/shopping-cart/">Live site <span aria-hidden="true">↗</span></a>
+                        <a class="link-pill" href="https://github.com/fairshare123/shopping-cart">GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </article>
+
+            <article data-reveal class="project wide">
+                <div class="project-art" aria-hidden="true">
+                    <span class="art-num">03</span>
+                    <span class="art-word">Find a book</span><span class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+                </div>
+                <div class="project-info">
+                    <p class="project-num">03</p>
+                    <h3>Book Search App</h3>
+                    <p class="project-desc">Searches the Open Library API, with sorting, pagination, loading and error messages, and a details view for each book.</p>
+                    <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>Fetch API</li><li>Open Library API</li></ul>
+                    <div class="project-links">
+                        <a class="link-pill solid" href="https://fairshare123.github.io/webpro-book-search/">Live site <span aria-hidden="true">↗</span></a>
+                        <a class="link-pill" href="https://github.com/fairshare123/webpro-book-search">GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </article>
+
+            <article data-reveal class="project small">
+                <div class="project-art" aria-hidden="true">
+                    <span class="art-num">04</span>
+                    <span class="art-word">Ha!</span><span class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></span>
+                </div>
+                <div class="project-info">
+                    <p class="project-num">04</p>
+                    <h3>Random Joke Fetcher</h3>
+                    <p class="project-desc">Week 6 practice with fetch and async/await: loads a random joke from the Official Joke API.</p>
+                    <ul class="tags" aria-label="Built with"><li>JavaScript</li><li>Fetch API</li></ul>
+                    <div class="project-links">
+                        <a class="link-pill solid" href="week%206/task1.html">Live site <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </article>
+
+            <article data-reveal class="project small">
+                <div class="project-art" aria-hidden="true">
+                    <span class="art-num">05</span>
+                    <span class="art-word">Hello, neighbour</span><span class="art-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>
+                </div>
+                <div class="project-info">
+                    <p class="project-num">05<span class="status">In progress</span></p>
+                    <h3>Neighbourly</h3>
+                    <p class="project-desc">A local community marketplace for students and residents around Gachon University: find services, buy and sell, borrow and lend, and meet language exchange partners.</p>
+                    <ul class="tags" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                </div>
+            </article>
+
+            </div>
+
+            <div class="more-work" data-reveal>
+                <h3>More work</h3>
+                <ul>
+                    <li>
+                        <span><strong>Portfolio Gallery</strong> · React components with a technology filter</span>
+                        <span class="more-links">
+                            <a href="https://fairshare123.github.io/portfolio-gallery/">Live site</a>
+                            <a href="https://github.com/fairshare123/portfolio-gallery">GitHub</a>
+                        </span>
+                    </li>
+                    <li>
+                        <span><strong>API Explorer Hub</strong> · Live data from six public APIs</span>
+                        <span class="more-links">
+                            <a href="week%206/task2.html">Open</a>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
 
-            <!-- Week 3 -->
-            <a href="week3/" class="week-card">
+        <!-- ===== 4. LEARNING JOURNEY ===== -->
 
-                <span class="week-number">WEEK 03</span>
-
-                <h3>JavaScript</h3>
-
-                <p>
-                    Learning JavaScript and creating interactive
-                    webpages using events and DOM manipulation.
+        <section class="section journey" id="journey" aria-labelledby="journey-title">
+            <div class="section-head" data-reveal>
+                <p class="section-label">Learning journey</p>
+                <h2 class="section-title" id="journey-title">Week by <em>week.</em></h2>
+                <p class="section-intro">
+                    Every Web Programming assignment from Week 2 to Week 12.
+                    Open a week to see its tasks.
                 </p>
+            </div>
 
-                <span class="arrow">View Tasks →</span>
+            <ol class="weeks" data-reveal>
 
-            </a>
+            <li class="week" id="week2">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week2-tasks">
+                        <span class="week-num" aria-hidden="true">02</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 2</span>
+                            <span class="week-desc">HTML foundations and introductory web pages.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week2-tasks">
+                    <div class="week-group">
+                        <ul class="task-links">
+                            <li><a href="week2/task1.html">Task 1 · Gachon Blog</a></li>
+                            <li><a href="week2/task2.html">Task 2 · Blog Post</a></li>
+                            <li><a href="week2/task3.html">Task 3 · Figures</a></li>
+                            <li><a href="week2/task4.html">Task 4 · Web Programming FAQ</a></li>
+                            <li><a href="week2/task5.html">Task 5 · My Portfolio</a></li>
+                            <li><a href="week2/task6.html">Task 6 · My Blog</a></li>
+                            <li><a href="week2/task7.html">Task 7 · Inspirational Quotes</a></li>
+                            <li><a href="week2/task8.html">Task 8 · Technology News</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
+            <li class="week" id="week3">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week3-tasks">
+                        <span class="week-num" aria-hidden="true">03</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 3</span>
+                            <span class="week-desc">CSS styling, layouts, and additional Friday practice.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week3-tasks">
+                    <div class="week-group">
+                        <ul class="task-links">
+                            <li><a href="week3/task1.html">Task 1</a></li>
+                            <li><a href="week3/task2.html">Task 2</a></li>
+                            <li><a href="week3/task3.html">Task 3</a></li>
+                            <li><a href="week3/task4.html">Task 4</a></li>
+                            <li><a href="week3/task5.html">Task 5</a></li>
+                            <li><a href="week3/task6.html">Task 6</a></li>
+                            <li><a href="week3/task7.html">Task 7</a></li>
+                            <li><a href="week3/task8.html">Task 8 · My CSS Portfolio</a></li>
+                        </ul>
+                    </div>
+                    <div class="week-group">
+                        <h4>Friday</h4>
+                        <ul class="task-links">
+                            <li><a href="week3/week3friday/task1.html">Friday — Task 1</a></li>
+                            <li><a href="week3/week3friday/task2.html">Friday — Task 2</a></li>
+                            <li><a href="week3/week3friday/task3.html">Friday — Task 3</a></li>
+                            <li><a href="week3/week3friday/task4.html">Friday — Task 4</a></li>
+                            <li><a href="week3/week3friday/task5.html">Friday — Task 5</a></li>
+                            <li><a href="week3/week3friday/task6.html">Friday — Task 6</a></li>
+                            <li><a href="week3/week3friday/task7.html">Friday — Task 7</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
-            <!-- Week 4 -->
-            <a href="week4/" class="week-card">
+            <li class="week" id="week4">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week4-tasks">
+                        <span class="week-num" aria-hidden="true">04</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 4</span>
+                            <span class="week-desc">JavaScript DOM manipulation and event handling.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week4-tasks">
+                    <div class="week-group">
+                        <ul class="task-links">
+                            <li><a href="week4/task1.html">Task 1</a></li>
+                            <li><a href="week4/task2.html">Task 2</a></li>
+                            <li><a href="week4/task3.html">Task 3</a></li>
+                            <li><a href="week4/task4.html">Task 4</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
-                <span class="week-number">WEEK 04</span>
+            <li class="week" id="week5">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week5-tasks">
+                        <span class="week-num" aria-hidden="true">05</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 5</span>
+                            <span class="week-desc">JavaScript conditions, loops, and an interactive counter.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week5-tasks">
+                    <div class="week-group">
+                        <ul class="task-links">
+                            <li><a href="Week%205/task1.html">Task 1 — JavaScript Basics</a></li>
+                            <li><a href="Week%205/task2.html">Task 2 — JavaScript Counter</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
-                <h3>Advanced Web Development</h3>
+            <li class="week" id="week6">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week6-tasks">
+                        <span class="week-num" aria-hidden="true">06</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 6</span>
+                            <span class="week-desc">Fetch API, async/await, random jokes, and six API integrations.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week6-tasks">
+                    <div class="week-group">
+                        <ul class="task-links">
+                            <li><a href="week%206/task1.html">Task 1 — Random Joke Fetcher</a></li>
+                            <li><a href="week%206/task2.html">Task 2 — API Explorer Hub</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
-                <p>
-                    Combining HTML, CSS and JavaScript to build
-                    more interactive and advanced projects.
-                </p>
+            <li class="week" id="week7">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week7-tasks">
+                        <span class="week-num" aria-hidden="true">07</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 7</span>
+                            <span class="week-desc">Open Library, book search, API requests, filtering, sorting, and pagination.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week7-tasks">
+                    <div class="week-group">
+                        <ul class="task-links">
+                            <li><a href="Week%207/task1.html">Task 1 — Basic Book Search</a></li>
+                            <li><a href="Week%207/task2.html">Task 2 — Open Library API</a></li>
+                            <li><a href="Week%207/task3.html">Task 3 — Search Controls</a></li>
+                            <li><a href="Week%207/task4.html">Task 4 — Loading and Errors</a></li>
+                            <li><a href="Week%207/task5.html">Task 5 — Enhanced Search</a></li>
+                            <li><a href="Week%207/task6.html">Task 6 — Sorting and Pagination</a></li>
+                            <li><a href="Week%207/task7.html">Task 7 — Advanced Search</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
-                <span class="arrow">View Tasks →</span>
+            <li class="week" id="week8">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week8-tasks">
+                        <span class="week-num" aria-hidden="true">08</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 8</span>
+                            <span class="week-desc">Student registration forms, HTML validation, and interactive JavaScript form feedback.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week8-tasks">
+                    <div class="week-group">
+                        <ul class="task-links">
+                            <li><a href="Week8/Monday.html">Task 1 — Student Registration Form</a></li>
+                            <li><a href="Week8/Monday2.html">Task 2 — JavaScript Form Validation</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
-            </a>
+            <li class="week" id="week9">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week9-tasks">
+                        <span class="week-num" aria-hidden="true">09</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 9</span>
+                            <span class="week-desc">Lighthouse performance, SEO and accessibility audits with before-and-after results.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week9-tasks">
+                    <div class="week-group">
+                        <h4>Monday</h4>
+                        <ul class="task-links">
+                            <li><a href="Week9/updated_performance.html">Performance and SEO Report</a></li>
+                            <li><a href="Week9/accessibility-task.html">Accessibility Task</a></li>
+                            <li><a href="Week9/updatedwebsite.html">Updated Website</a></li>
+                            <li><a href="Week9/accessibility-report.html">Website Accessibility Audit Report</a></li>
+                        </ul>
+                    </div>
+                    <div class="week-group">
+                        <h4>Friday</h4>
+                        <ul class="task-links">
+                            <li><a href="https://fairshare123.github.io/webpro-book-search/" target="_blank" rel="noopener">Book Search App (live site)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
-        </div>
+            <li class="week" id="week10">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week10-tasks">
+                        <span class="week-num" aria-hidden="true">10</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 10</span>
+                            <span class="week-desc">My personal portfolio page with photo, bio, skills and projects, published on GitHub Pages.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week10-tasks">
+                    <div class="week-group">
+                        <ul class="task-links">
+                            <li><a href="#top">Personal portfolio (this page)</a></li>
+                            <li><a href="https://github.com/fairshare123/Web_program_week2" target="_blank" rel="noopener">Personal portfolio — Source code (GitHub)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
+            <li class="week" id="week11">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week11-tasks">
+                        <span class="week-num" aria-hidden="true">11</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 11</span>
+                            <span class="week-desc">React portfolio gallery with ProjectCard, ProjectList and FilterBar components.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week11-tasks">
+                    <div class="week-group">
+                        <ul class="task-links">
+                            <li><a href="https://fairshare123.github.io/portfolio-gallery/" target="_blank" rel="noopener">Portfolio Gallery — React (live site)</a></li>
+                            <li><a href="https://github.com/fairshare123/portfolio-gallery" target="_blank" rel="noopener">Portfolio Gallery — Source code (GitHub)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
 
-        <!-- About -->
-        <section class="about" id="about">
-
-            <h2 class="section-title">About Me</h2>
-
-            <p>
-                I am a Computer Engineering student interested in technology
-                and web development. This portfolio represents my progress,
-                practice and projects throughout my web programming course.
-                Each week contains the tasks and projects I completed as I
-                learned new concepts.
-            </p>
-
+            <li class="week" id="week12">
+                <h3 class="week-heading">
+                    <button type="button" class="week-toggle" aria-expanded="false" aria-controls="week12-tasks">
+                        <span class="week-num" aria-hidden="true">12</span>
+                        <span class="week-text">
+                            <span class="week-name">Week 12</span>
+                            <span class="week-desc">React state shopping cart with add, remove, quantity controls and a live total.</span>
+                        </span>
+                        <span class="week-icon" aria-hidden="true"></span>
+                    </button>
+                </h3>
+                <div class="week-panel" id="week12-tasks">
+                    <div class="week-group">
+                        <h4>Monday</h4>
+                        <ul class="task-links">
+                            <li><a href="https://fairshare123.github.io/shopping-cart/" target="_blank" rel="noopener">Campus Corner Shop — React (live site)</a></li>
+                            <li><a href="https://github.com/fairshare123/shopping-cart" target="_blank" rel="noopener">Campus Corner Shop — Source code (GitHub)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </li>
+            </ol>
         </section>
 
     </main>
 
 
-    <!-- Footer -->
-    <footer>
+    <!-- ===== 5. FOOTER ===== -->
 
-        <p>💻 Dipika Aryal</p>
-
-        <p>Web Development Portfolio © 2026</p>
-
+    <footer class="footer">
+        <p class="footer-name" data-reveal>Dipika <em>Aryal</em></p>
+        <div class="footer-row">
+            <a href="https://github.com/fairshare123">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            <p>© 2026 Dipika Aryal</p>
+        </div>
     </footer>
 
+    <!-- Custom cursor (desktop only, turned on by main.js) -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <script src="js/main.js"></script>
 </body>
 </html>
