@@ -47,12 +47,14 @@
     <section class="task" id="homework" aria-labelledby="homework-title">
         <p class="task-label">Homework</p>
         <h2 id="homework-title">GitHub-Powered Portfolio</h2>
-        <p>My React Router portfolio, upgraded to load live data from the GitHub API.</p>
+        <p>My React Router portfolio, upgraded to load live data from the GitHub API. It follows the slide's homework and code challenge.</p>
         <ul class="points">
             <li><code>src/hooks/useFetch.js</code> handles data, loading and error, with clear messages for 404, no internet and the rate limit</li>
-            <li>Projects lists my real repos with a language filter</li>
-            <li><code>/projects/:name</code> shows one repo's details and its last 3 commits</li>
-            <li>About shows my GitHub avatar, bio and followers</li>
+            <li>Projects shows my 10 most recently updated repos (<code>?sort=updated&amp;per_page=10</code>) as cards with name, description, language badge, stars, forks, topics, GitHub link and live demo link</li>
+            <li>Filter buttons <strong>Show all · JavaScript · CSS · Python</strong>, made with <code>useState</code> + <code>.filter</code></li>
+            <li><code>/projects/:name</code> shows one repo's details and its last 3 commits, with a button for the last 5</li>
+            <li>About shows my GitHub avatar, bio and followers; Home shows my live GitHub numbers and 3 newest projects</li>
+            <li>My name and student ID are on every page, and the README explains every page</li>
         </ul>
         <div class="links">
             <a class="button" href="https://fairshare123.github.io/react-portfolio/#/projects" target="_blank" rel="noopener">Open my live Projects page ↗</a>
@@ -79,6 +81,8 @@
   load();
   return () =&gt; controller.abort(); // cleanup still works
 }, []);</code></pre>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="async"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="async"></code></pre></details>
     </section>
     <section class="task" id="exercise-2" aria-labelledby="exercise-2-title">
         <p class="task-label">Study Guide · Exercise 2</p>
@@ -91,7 +95,9 @@
         <p class="task-label">Study Guide · Exercise 3</p>
         <h2 id="exercise-3-title">JSON.parse(text) vs response.json()</h2>
         <p><code>response.json()</code> reads the response body and turns it into JavaScript data. It returns a Promise, so we <code>await</code> it.</p>
-        <p><code>JSON.parse(text)</code> works on a string you already have and runs straight away. With fetch, <code>await res.json()</code> is the simple choice.</p>
+        <p><code>JSON.parse(text)</code> works on a string you already have and runs straight away. With fetch, <code>await res.json()</code> is the simple choice. Try both on the same response:</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="json"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="json"></code></pre></details>
     </section>
     <section class="task" id="exercise-4" aria-labelledby="exercise-4-title">
         <p class="task-label">Study Guide · Exercise 4</p>
@@ -114,7 +120,7 @@
 </main>
 
 <footer>
-    <p>Dipika Aryal · Computer Engineering, Gachon University</p>
+    <p>Dipika Aryal · Student ID 202539456 · Computer Engineering, Gachon University</p>
     <p>Web Programming · Week 14 · Monday</p>
 </footer>
 

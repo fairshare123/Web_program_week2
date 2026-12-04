@@ -4,6 +4,91 @@
 var useState = React.useState;
 var useEffect = React.useEffect;
 
+// ---------- Study Guide Exercise 1: why the useEffect callback can't be async ----------
+function AsyncEffectDemo() {
+  const [result, setResult] = useState(null);
+
+  // A normal effect callback returns a cleanup function
+  function normalCallback() {
+    return () => console.log("cleanup");
+  }
+
+  // An async callback always returns a Promise instead
+  async function asyncCallback() {
+    return () => console.log("cleanup");
+  }
+
+  function run(callback, name) {
+    const returned = callback();
+    setResult({
+      name,
+      type: returned instanceof Promise ? "a Promise" : typeof returned === "function" ? "a function" : String(returned),
+      ok: typeof returned === "function",
+    });
+  }
+
+  return html`
+    <div className="stack">
+      <div className="row">
+        <button onClick=${() => run(normalCallback, "normal callback")}>Call a normal callback</button>
+        <button onClick=${() => run(asyncCallback, "async callback")}>Call an async callback</button>
+      </div>
+      ${result && html`
+        <p className=${result.ok ? "success" : "error-box"} role="status">
+          The ${result.name} returned <strong>${result.type}</strong>.
+          ${result.ok ? " ✓ React can call this as the cleanup." : " ✗ React can't call a Promise, so the cleanup would never run."}
+        </p>`}
+    </div>
+  `;
+}
+
+// ---------- Study Guide Exercise 3: JSON.parse(text) vs response.json() ----------
+function JsonDemo() {
+  const [result, setResult] = useState(null);
+  const [text, setText] = useState('{"name": "Dipika", "year": 2}');
+
+  async function withResJson() {
+    const res = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+    const promise = res.json();   // returns a Promise…
+    const data = await promise;   // …so we await it
+    setResult({ way: "await res.json()", step: promise instanceof Promise ? "res.json() gave a Promise" : "", title: data.title });
+  }
+
+  async function withJsonParse() {
+    const res = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+    const body = await res.text(); // the raw body as a string
+    const data = JSON.parse(body); // synchronous: string → object
+    setResult({ way: "JSON.parse(await res.text())", step: "res.text() gave a " + typeof body + " (" + body.length + " characters)", title: data.title });
+  }
+
+  let parsed;
+  try {
+    parsed = { ok: true, value: JSON.stringify(JSON.parse(text)) };
+  } catch (err) {
+    parsed = { ok: false, value: err.message };
+  }
+
+  return html`
+    <div className="stack">
+      <div className="row">
+        <button onClick=${withResJson}>Use res.json()</button>
+        <button onClick=${withJsonParse}>Use res.text() + JSON.parse</button>
+      </div>
+      ${result && html`
+        <dl className="summary" role="status">
+          <dt>Way</dt><dd>${result.way}</dd>
+          <dt>Step</dt><dd>${result.step}</dd>
+          <dt>Title</dt><dd>${result.title}</dd>
+        </dl>`}
+      <div className="field">
+        <label htmlFor="w14-json">Try JSON.parse on your own text</label>
+        <textarea id="w14-json" rows="2" value=${text} onChange=${(e) => setText(e.target.value)}></textarea>
+        <p className=${parsed.ok ? "muted small" : "error"} style=${{ margin: 0 }}>${parsed.ok ? "✓ Parsed: " + parsed.value : "✗ " + parsed.value}</p>
+      </div>
+    </div>
+  `;
+}
+
 // ---------- Study Guide Exercise 2: Fetch post #1 when the component mounts ----------
 function PostDetail() {
   const [post, setPost] = useState(null);
@@ -148,6 +233,8 @@ function RepoExplorer() {
 }
 
 mountDemos({
+  async: { component: AsyncEffectDemo },
+  json: { component: JsonDemo },
   post: { component: PostDetail },
   status: { component: ResponseChecker },
   explorer: { component: RepoExplorer },
