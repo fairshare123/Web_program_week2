@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 14 Monday · API Integration | Dipika Aryal</title>
+    <meta name="description" content="Week 14 Monday tasks by Dipika Aryal: GitHub-powered portfolio homework, GitHub repository explorer practice challenge and four API exercises, running live with React.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tasks.css">
+    <!-- Use the same light/dark choice as my homepage -->
+    <script>
+        try {
+            const saved = localStorage.getItem("theme");
+            const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (error) {}
+    </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <a href="../index.html#week14">← Back to my portfolio</a>
+    <button type="button" class="theme-toggle">☾ Dark</button>
+</header>
+
+<main id="main">
+    <span class="tag">Week 14 · Monday</span>
+    <h1 class="page-title">API <em>Integration</em></h1>
+    <p class="intro">This week was about getting real data from APIs inside React: loading and error states, checking the response, and a reusable <code>useFetch</code> hook. The live demos below call real APIs from this page.</p>
+
+    <section class="checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Everything for this class</h2>
+        <ol>
+            <li><a href="#homework">Homework: GitHub-Powered Portfolio</a> <span class="done">✓ done</span></li>
+            <li><a href="#practice-challenge">Practice Challenge (Video Lecture): GitHub Repository Explorer</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-1">Study Guide · Exercise 1: Why the useEffect callback can&#x27;t be async</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-2">Study Guide · Exercise 2: Fetch post #1 on mount</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-3">Study Guide · Exercise 3: JSON.parse(text) vs response.json()</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-4">Study Guide · Exercise 4: Check the status code and content type</a> <span class="done">✓ done</span></li>
+        </ol>
+    </section>
+    <section class="task" id="homework" aria-labelledby="homework-title">
+        <p class="task-label">Homework</p>
+        <h2 id="homework-title">GitHub-Powered Portfolio</h2>
+        <p>My React Router portfolio, upgraded to load live data from the GitHub API.</p>
+        <ul class="points">
+            <li><code>src/hooks/useFetch.js</code> handles data, loading and error, with clear messages for 404, no internet and the rate limit</li>
+            <li>Projects lists my real repos with a language filter</li>
+            <li><code>/projects/:name</code> shows one repo's details and its last 3 commits</li>
+            <li>About shows my GitHub avatar, bio and followers</li>
+        </ul>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/react-portfolio/#/projects" target="_blank" rel="noopener">Open my live Projects page ↗</a>
+            <a class="button ghost" href="https://fairshare123.github.io/react-portfolio/#/about" target="_blank" rel="noopener">About page ↗</a>
+            <a class="button ghost" href="https://github.com/fairshare123/react-portfolio" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+    </section>
+    <section class="task" id="practice-challenge" aria-labelledby="practice-challenge-title">
+        <p class="task-label">Practice Challenge (Video Lecture)</p>
+        <h2 id="practice-challenge-title">GitHub Repository Explorer</h2>
+        <p>Type any GitHub username to see their 10 most recently updated repos (name, description, ⭐ stars, language, last updated). A spinner shows while loading, a 404 shows a clear message, and each card opens the repo on GitHub. Bonus: a language filter dropdown.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="explorer"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="explorer"></code></pre></details>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/react-portfolio/#/explorer" target="_blank" rel="noopener">Also in my portfolio app ↗</a>
+        </div>
+    </section>
+    <section class="task" id="exercise-1" aria-labelledby="exercise-1-title">
+        <p class="task-label">Study Guide · Exercise 1</p>
+        <h2 id="exercise-1-title">Why the useEffect callback can&#x27;t be async</h2>
+        <p>An <code>async</code> function always returns a Promise, but React expects an effect to return nothing or a cleanup function. So the cleanup would never run. The fix: write an async function inside the effect and call it.</p>
+        <pre class="snippet"><code>useEffect(() =&gt; {
+  async function load() { /* await fetch(...) */ }
+  load();
+  return () =&gt; controller.abort(); // cleanup still works
+}, []);</code></pre>
+    </section>
+    <section class="task" id="exercise-2" aria-labelledby="exercise-2-title">
+        <p class="task-label">Study Guide · Exercise 2</p>
+        <h2 id="exercise-2-title">Fetch post #1 on mount</h2>
+        <p>Loads <code>/posts/1</code> from JSONPlaceholder when the component appears, with loading, error and data states and an AbortController for cleanup.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="post"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="post"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-3" aria-labelledby="exercise-3-title">
+        <p class="task-label">Study Guide · Exercise 3</p>
+        <h2 id="exercise-3-title">JSON.parse(text) vs response.json()</h2>
+        <p><code>response.json()</code> reads the response body and turns it into JavaScript data. It returns a Promise, so we <code>await</code> it.</p>
+        <p><code>JSON.parse(text)</code> works on a string you already have and runs straight away. With fetch, <code>await res.json()</code> is the simple choice.</p>
+    </section>
+    <section class="task" id="exercise-4" aria-labelledby="exercise-4-title">
+        <p class="task-label">Study Guide · Exercise 4</p>
+        <h2 id="exercise-4-title">Check the status code and content type</h2>
+        <p>Press a button to make a real request and see <code>res.status</code>, <code>res.ok</code> and the <code>content-type</code> header. One works and one returns 404.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="status"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="status"></code></pre></details>
+    </section>
+    <section class="task" id="takeaways" aria-labelledby="takeaways-title">
+        <p class="task-label">Summary</p>
+        <h2 id="takeaways-title">What I learned</h2>
+        <ul class="takeaways">
+            <li><code>fetch</code> only throws on network failure. A 404 or 500 still resolves, so always check <code>res.ok</code>.</li>
+            <li>Every request needs three states: data, loading and error.</li>
+            <li>An AbortController in the cleanup cancels a request the user no longer needs.</li>
+            <li>A custom hook like <code>useFetch</code> keeps that pattern in one place for every page.</li>
+            <li>GitHub allows 60 requests an hour without logging in, so show a clear message when the limit is hit.</li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>Dipika Aryal · Computer Engineering, Gachon University</p>
+    <p>Web Programming · Week 14 · Monday</p>
+</footer>
+
+<!-- React 18 + htm from a CDN, so the demos run right here on my personal page -->
+<script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js" crossorigin></script>
+<script defer src="../js/react-demos.js"></script>
+<script defer src="monday.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 13 Monday · React Forms | Dipika Aryal</title>
+    <meta name="description" content="Week 13 Monday tasks by Dipika Aryal: student profile editor homework, multi-step registration code challenge, three form exercises and a course feedback form, running live with React.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tasks.css">
+    <!-- Use the same light/dark choice as my homepage -->
+    <script>
+        try {
+            const saved = localStorage.getItem("theme");
+            const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (error) {}
+    </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <a href="../index.html#week13">← Back to my portfolio</a>
+    <button type="button" class="theme-toggle">☾ Dark</button>
+</header>
+
+<main id="main">
+    <span class="tag">Week 13 · Monday</span>
+    <h1 class="page-title">React <em>Forms</em></h1>
+    <p class="intro">This week was about controlled forms: every input's value lives in React state, so we can check it, count it and show errors while the user types. Every demo below runs live on this page.</p>
+
+    <section class="checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Everything for this class</h2>
+        <ol>
+            <li><a href="#homework">Homework: Student Profile Editor</a> <span class="done">✓ done</span></li>
+            <li><a href="#code-challenge">Code Challenge (slide 29): Multi-step registration</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-1">Study Guide · Exercise 1: Live character counter</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-2">Study Guide · Exercise 2: Contact form with validation</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-3">Study Guide · Exercise 3: Skills checklist with counter</a> <span class="done">✓ done</span></li>
+            <li><a href="#practice-challenge">Practice Challenge (Video Lecture): Course Feedback Form</a> <span class="done">✓ done</span></li>
+        </ol>
+    </section>
+    <section class="task" id="homework" aria-labelledby="homework-title">
+        <p class="task-label">Homework</p>
+        <h2 id="homework-title">Student Profile Editor</h2>
+        <p>A separate React app with every field from the assignment.</p>
+        <ul class="points">
+            <li>Name, 9-digit student ID, major dropdown, year 1–4 radio buttons, bio, and photo upload with preview</li>
+            <li>All fields required, ID must be exactly 9 digits, bio under 200 characters with a live counter</li>
+            <li>Saving shows a Profile Preview card; skills can be added as tags (stretch goal)</li>
+        </ul>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/student-profile-editor/" target="_blank" rel="noopener">Open the live editor ↗</a>
+            <a class="button ghost" href="https://github.com/fairshare123/student-profile-editor" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+    </section>
+    <section class="task" id="code-challenge" aria-labelledby="code-challenge-title">
+        <p class="task-label">Code Challenge (slide 29)</p>
+        <h2 id="code-challenge-title">Multi-step registration</h2>
+        <p>Three steps: name and email, then username and password, then role, newsletter and a summary. <em>Next</em> stays disabled until the step is valid, and <em>Previous</em> keeps what you typed.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="wizard"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="wizard"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-1" aria-labelledby="exercise-1-title">
+        <p class="task-label">Study Guide · Exercise 1</p>
+        <h2 id="exercise-1-title">Live character counter</h2>
+        <p>Counts characters as you type and locks the box at 200.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="bio"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="bio"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-2" aria-labelledby="exercise-2-title">
+        <p class="task-label">Study Guide · Exercise 2</p>
+        <h2 id="exercise-2-title">Contact form with validation</h2>
+        <p>One <code>handleChange</code> for all three fields. It checks everything on submit, shows a thank-you message and clears the form.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="contact"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="contact"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-3" aria-labelledby="exercise-3-title">
+        <p class="task-label">Study Guide · Exercise 3</p>
+        <h2 id="exercise-3-title">Skills checklist with counter</h2>
+        <p>Six checkboxes stored as an array, a live count, and a warning above 3.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="skills"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="skills"></code></pre></details>
+    </section>
+    <section class="task" id="practice-challenge" aria-labelledby="practice-challenge-title">
+        <p class="task-label">Practice Challenge (Video Lecture)</p>
+        <h2 id="practice-challenge-title">Course Feedback Form</h2>
+        <p>Name, 8-digit student ID, star rating, optional topics and comments (300 characters max). Bonus: Submit stays disabled until the required fields are filled.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="feedback"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="feedback"></code></pre></details>
+    </section>
+    <section class="task" id="takeaways" aria-labelledby="takeaways-title">
+        <p class="task-label">Summary</p>
+        <h2 id="takeaways-title">What I learned</h2>
+        <ul class="takeaways">
+            <li>In a controlled input, <code>value</code> comes from state and <code>onChange</code> updates it.</li>
+            <li>One handler can update every field by using the input's <code>name</code>: <code>[name]: value</code>.</li>
+            <li>Checkboxes use <code>checked</code>, not <code>value</code>.</li>
+            <li>Call <code>e.preventDefault()</code> on submit so the page doesn't reload.</li>
+            <li>Validate before saving and show the error next to the field it belongs to.</li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>Dipika Aryal · Computer Engineering, Gachon University</p>
+    <p>Web Programming · Week 13 · Monday</p>
+</footer>
+
+<!-- React 18 + htm from a CDN, so the demos run right here on my personal page -->
+<script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js" crossorigin></script>
+<script defer src="../js/react-demos.js"></script>
+<script defer src="monday.js"></script>
+</body>
+</html>

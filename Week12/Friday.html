@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 12 Friday · React Effects | Dipika Aryal</title>
+    <meta name="description" content="Week 12 Friday tasks by Dipika Aryal: weather dashboard homework, GitHub user lookup challenge and three useEffect exercises, running live with React.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tasks.css">
+    <!-- Use the same light/dark choice as my homepage -->
+    <script>
+        try {
+            const saved = localStorage.getItem("theme");
+            const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (error) {}
+    </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <a href="../index.html#week12">← Back to my portfolio</a>
+    <button type="button" class="theme-toggle">☾ Dark</button>
+</header>
+
+<main id="main">
+    <span class="tag">Week 12 · Friday</span>
+    <h1 class="page-title">React <em>Effects</em></h1>
+    <p class="intro">This week was about <code>useEffect</code>: running code after React draws the page, like fetching data, timers and changing the tab title, and cleaning up afterwards. Every demo below runs live on this page.</p>
+
+    <section class="checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Everything for this class</h2>
+        <ol>
+            <li><a href="#homework">Homework: Weather Dashboard</a> <span class="done">✓ done</span></li>
+            <li><a href="#challenge">Code Challenge + Practice Challenge: GitHub User Lookup</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-1">Study Guide · Exercise 1: Page title sync</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-2">Study Guide · Exercise 2: Fetch a user from an API</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-3">Study Guide · Exercise 3: Stopwatch with cleanup</a> <span class="done">✓ done</span></li>
+        </ol>
+    </section>
+    <section class="task" id="homework" aria-labelledby="homework-title">
+        <p class="task-label">Homework</p>
+        <h2 id="homework-title">Weather Dashboard</h2>
+        <p>A separate React app that shows live weather from Open-Meteo (no API key).</p>
+        <ul class="points">
+            <li>Search by city name or by latitude and longitude, or use my location (bonus)</li>
+            <li><code>useEffect</code> fetches again whenever the coordinates change, with a loading state</li>
+            <li>Clear errors for no internet, bad coordinates, city not found and the rate limit</li>
+        </ul>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/weather-dashboard/" target="_blank" rel="noopener">Open the live dashboard ↗</a>
+            <a class="button ghost" href="https://github.com/fairshare123/weather-dashboard" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+    </section>
+    <section class="task" id="challenge" aria-labelledby="challenge-title">
+        <p class="task-label">Code Challenge + Practice Challenge</p>
+        <h2 id="challenge-title">GitHub User Lookup</h2>
+        <p>Type a GitHub username to see the avatar, name, bio, followers and public repos. It shows a loading indicator and a clear message for a 404.</p>
+        <p>Both bonuses: it waits 500 ms after you stop typing (debounce), and the cleanup aborts the old request when the name changes. Try <code>muxiddin19</code>.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="github"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="github"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-1" aria-labelledby="exercise-1-title">
+        <p class="task-label">Study Guide · Exercise 1</p>
+        <h2 id="exercise-1-title">Page title sync</h2>
+        <p>Whatever you type becomes this browser tab's title. Removing the editor runs the cleanup, which sets the title back to "WebPro".</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="title"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="title"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-2" aria-labelledby="exercise-2-title">
+        <p class="task-label">Study Guide · Exercise 2</p>
+        <h2 id="exercise-2-title">Fetch a user from an API</h2>
+        <p>Loads user #1 from JSONPlaceholder once, when the component first appears (empty dependency array). It shows "Loading…" first and handles errors.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="user"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="user"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-3" aria-labelledby="exercise-3-title">
+        <p class="task-label">Study Guide · Exercise 3</p>
+        <h2 id="exercise-3-title">Stopwatch with cleanup</h2>
+        <p>Start, Stop and Reset. The interval is created inside <code>useEffect</code> and cleared in the cleanup, so it never keeps running in the background.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="stopwatch"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="stopwatch"></code></pre></details>
+    </section>
+    <section class="task" id="takeaways" aria-labelledby="takeaways-title">
+        <p class="task-label">Summary</p>
+        <h2 id="takeaways-title">What I learned</h2>
+        <ul class="takeaways">
+            <li>Side effects (fetching, timers, changing the title) go inside <code>useEffect</code>, not directly in the component body.</li>
+            <li>The dependency array decides when it runs: <code>[]</code> once, <code>[value]</code> when that value changes.</li>
+            <li>Return a cleanup function to stop timers and cancel requests.</li>
+            <li>Fetching needs three states: data, loading and error.</li>
+            <li><code>fetch</code> doesn't throw on a 404, so check <code>res.ok</code> yourself.</li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>Dipika Aryal · Computer Engineering, Gachon University</p>
+    <p>Web Programming · Week 12 · Friday</p>
+</footer>
+
+<!-- React 18 + htm from a CDN, so the demos run right here on my personal page -->
+<script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js" crossorigin></script>
+<script defer src="../js/react-demos.js"></script>
+<script defer src="friday.js"></script>
+</body>
+</html>

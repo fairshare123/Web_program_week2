@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 12 Monday · React State | Dipika Aryal</title>
+    <meta name="description" content="Week 12 Monday tasks by Dipika Aryal: React shopping cart homework, counter with history code challenge, three useState exercises and a shopping cart counter, running live with React.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tasks.css">
+    <!-- Use the same light/dark choice as my homepage -->
+    <script>
+        try {
+            const saved = localStorage.getItem("theme");
+            const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (error) {}
+    </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <a href="../index.html#week12">← Back to my portfolio</a>
+    <button type="button" class="theme-toggle">☾ Dark</button>
+</header>
+
+<main id="main">
+    <span class="tag">Week 12 · Monday</span>
+    <h1 class="page-title">React <em>State</em></h1>
+    <p class="intro">This week was about <code>useState</code>: giving a component its own memory so the page updates when something changes. Every demo below is a real React component running on this page.</p>
+
+    <section class="checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Everything for this class</h2>
+        <ol>
+            <li><a href="#homework">Homework: Interactive Shopping Cart</a> <span class="done">✓ done</span></li>
+            <li><a href="#code-challenge">Code Challenge (slides): Counter with History</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-1">Study Guide · Exercise 1: Toggle visibility</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-2">Study Guide · Exercise 2: Add &amp; remove items from a list</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-3">Study Guide · Exercise 3: Lift state between two counters</a> <span class="done">✓ done</span></li>
+            <li><a href="#practice-challenge">Practice Challenge (Video Lecture): Shopping Cart Counter</a> <span class="done">✓ done</span></li>
+        </ol>
+    </section>
+    <section class="task" id="homework" aria-labelledby="homework-title">
+        <p class="task-label">Homework</p>
+        <h2 id="homework-title">Interactive Shopping Cart</h2>
+        <p>A separate React app (Create React App) where you add products, change quantities with + and −, and the total updates from state.</p>
+        <ul class="points">
+            <li>Product list, cart and total are separate components</li>
+            <li>Cart state is an array of items; quantities change with functional updates</li>
+            <li>Real product photos, deployed with GitHub Pages</li>
+        </ul>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/shopping-cart/" target="_blank" rel="noopener">Open the live shop ↗</a>
+            <a class="button ghost" href="https://github.com/fairshare123/shopping-cart" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+    </section>
+    <section class="task" id="code-challenge" aria-labelledby="code-challenge-title">
+        <p class="task-label">Code Challenge (slides)</p>
+        <h2 id="code-challenge-title">Counter with History</h2>
+        <p>+1, −1, Reset and Undo. Two state variables: <code>count</code> and a <code>history</code> array that keeps the last 5 values. Undo goes back to the previous value.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="counter"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="counter"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-1" aria-labelledby="exercise-1-title">
+        <p class="task-label">Study Guide · Exercise 1</p>
+        <h2 id="exercise-1-title">Toggle visibility</h2>
+        <p>A button that shows and hides a paragraph using a true/false state.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="toggle"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="toggle"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-2" aria-labelledby="exercise-2-title">
+        <p class="task-label">Study Guide · Exercise 2</p>
+        <h2 id="exercise-2-title">Add &amp; remove items from a list</h2>
+        <p>Type a task and press Add (or Enter). Each item has a ✕ button. The list is an array in state, updated with spread and <code>filter</code>.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="tasks"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="tasks"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-3" aria-labelledby="exercise-3-title">
+        <p class="task-label">Study Guide · Exercise 3</p>
+        <h2 id="exercise-3-title">Lift state between two counters</h2>
+        <p>The parent <code>ScoreBoard</code> owns both scores and passes them down as props, so it can show the total. Each <code>PlayerScore</code> child only calls the functions it gets.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="score"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="score"></code></pre></details>
+    </section>
+    <section class="task" id="practice-challenge" aria-labelledby="practice-challenge-title">
+        <p class="task-label">Practice Challenge (Video Lecture)</p>
+        <h2 id="practice-challenge-title">Shopping Cart Counter</h2>
+        <p>Three items with − and + buttons. Quantities are one object (item id → quantity), can't go below 0, and the total is quantity × price.</p>
+        <div class="demo"><span class="demo-label">Live demo</span><div data-demo="cart"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the code</summary><pre><code data-source="cart"></code></pre></details>
+    </section>
+    <section class="task" id="takeaways" aria-labelledby="takeaways-title">
+        <p class="task-label">Summary</p>
+        <h2 id="takeaways-title">What I learned</h2>
+        <ul class="takeaways">
+            <li>State is a component's own memory. Changing it with the setter makes React re-render.</li>
+            <li>A plain <code>let</code> variable doesn't update the screen. Only the state setter does.</li>
+            <li>When the new value depends on the old one, use the updater form: <code>setCount(prev =&gt; prev + 1)</code>.</li>
+            <li>Never change arrays or objects directly. Make a new one with spread, <code>map</code> or <code>filter</code>.</li>
+            <li>If two components need the same data, move the state up to their parent.</li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>Dipika Aryal · Computer Engineering, Gachon University</p>
+    <p>Web Programming · Week 12 · Monday</p>
+</footer>
+
+<!-- React 18 + htm from a CDN, so the demos run right here on my personal page -->
+<script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js" crossorigin></script>
+<script defer src="../js/react-demos.js"></script>
+<script defer src="monday.js"></script>
+</body>
+</html>

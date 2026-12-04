@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 13 Friday · React Router | Dipika Aryal</title>
+    <meta name="description" content="Week 13 Friday tasks by Dipika Aryal: portfolio rebuilt as a React Router single-page app, course catalog practice challenge, and practice exercises 1 to 4.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tasks.css">
+    <!-- Use the same light/dark choice as my homepage -->
+    <script>
+        try {
+            const saved = localStorage.getItem("theme");
+            const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (error) {}
+    </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <a href="../index.html#week13">← Back to my portfolio</a>
+    <button type="button" class="theme-toggle">☾ Dark</button>
+</header>
+
+<main id="main">
+    <span class="tag">Week 13 · Friday</span>
+    <h1 class="page-title">React <em>Router</em></h1>
+    <p class="intro">This week was about React Router: one React app with many pages, where changing pages doesn't reload the browser. All of this lives in my React portfolio app, and the preview below is that app running inside this page.</p>
+
+    <section class="checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Everything for this class</h2>
+        <ol>
+            <li><a href="#homework">Homework: Portfolio as a React single-page app</a> <span class="done">✓ done</span></li>
+            <li><a href="#practice-challenge">Practice Challenge (Video Lecture): Course Catalog</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-1">Study Guide · Exercise 1: Link vs a href</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-2">Study Guide · Exercise 2: Two URL parameters</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-3">Study Guide · Exercise 3: Redirect after a form, without Back returning to it</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-4">Study Guide · Exercise 4: What &lt;Outlet /&gt; does</a> <span class="done">✓ done</span></li>
+        </ol>
+    </section>
+    <section class="task" id="homework" aria-labelledby="homework-title">
+        <p class="task-label">Homework</p>
+        <h2 id="homework-title">Portfolio as a React single-page app</h2>
+        <p>My portfolio rebuilt with React Router v6.</p>
+        <ul class="points">
+            <li>Home, About, Projects and Contact pages share one <code>Layout</code> with a <code>NavLink</code> menu (the current page is highlighted)</li>
+            <li>Projects come from <code>data.js</code>, and each one has its own page at <code>/projects/:id</code> (later upgraded to <code>/projects/:name</code> in Week 14)</li>
+            <li>The Contact form is controlled and logs the message to the console</li>
+            <li>Code challenge extras: stat boxes on Home, a technology filter, a Back button and a 404 page</li>
+            <li>Uses <code>HashRouter</code>, so refreshing any page works on GitHub Pages</li>
+        </ul>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/react-portfolio/" target="_blank" rel="noopener">Open the live portfolio ↗</a>
+            <a class="button ghost" href="https://github.com/fairshare123/react-portfolio" target="_blank" rel="noopener">Source code ↗</a>
+        </div>
+    </section>
+    <section class="task" id="practice-challenge" aria-labelledby="practice-challenge-title">
+        <p class="task-label">Practice Challenge (Video Lecture)</p>
+        <h2 id="practice-challenge-title">Course Catalog</h2>
+        <p>Five courses at <code>/courses</code>, a detail page for each at <code>/courses/:id</code>, an active navbar and a 404 page. Click a course in the preview.</p>
+        <iframe class="preview-frame" src="https://fairshare123.github.io/react-portfolio/#/courses" title="Live preview of my Course Catalog" loading="lazy"></iframe>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/react-portfolio/#/courses" target="_blank" rel="noopener">Open the Course Catalog ↗</a>
+        </div>
+    </section>
+    <section class="task" id="exercise-1" aria-labelledby="exercise-1-title">
+        <p class="task-label">Study Guide · Exercise 1</p>
+        <h2 id="exercise-1-title">Link vs a href</h2>
+        <p><code>&lt;Link to="/profile"&gt;</code> changes the URL inside React, so only the page component changes and state is kept. A normal <code>&lt;a href&gt;</code> reloads the whole page from the server and React state is lost.</p>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/react-portfolio/#/practice" target="_blank" rel="noopener">See it: my portfolio&#x27;s menu ↗</a>
+        </div>
+    </section>
+    <section class="task" id="exercise-2" aria-labelledby="exercise-2-title">
+        <p class="task-label">Study Guide · Exercise 2</p>
+        <h2 id="exercise-2-title">Two URL parameters</h2>
+        <p>For <code>/products/:productId/reviews/:reviewId</code>, read both with one line. My portfolio has this as a real nested route.</p>
+        <pre class="snippet"><code>const { productId, reviewId } = useParams();</code></pre>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/react-portfolio/#/practice/products/42/reviews/7" target="_blank" rel="noopener">Try /products/42/reviews/7 ↗</a>
+        </div>
+    </section>
+    <section class="task" id="exercise-3" aria-labelledby="exercise-3-title">
+        <p class="task-label">Study Guide · Exercise 3</p>
+        <h2 id="exercise-3-title">Redirect after a form, without Back returning to it</h2>
+        <p><code>replace: true</code> swaps the current history entry instead of adding one. My Contact page uses it to go to a thank-you page.</p>
+        <pre class="snippet"><code>navigate(&quot;/success&quot;, { replace: true });</code></pre>
+        <div class="links">
+            <a class="button" href="https://fairshare123.github.io/react-portfolio/#/contact" target="_blank" rel="noopener">Try the Contact form ↗</a>
+        </div>
+    </section>
+    <section class="task" id="exercise-4" aria-labelledby="exercise-4-title">
+        <p class="task-label">Study Guide · Exercise 4</p>
+        <h2 id="exercise-4-title">What &lt;Outlet /&gt; does</h2>
+        <p><code>&lt;Outlet /&gt;</code> is the spot in a layout route where the child page appears. My <code>Layout.jsx</code> is the menu, then <code>&lt;Outlet /&gt;</code>, then the footer, so every page shares them.</p>
+        <div class="links">
+            <a class="button" href="https://github.com/fairshare123/react-portfolio/blob/main/src/Layout.jsx" target="_blank" rel="noopener">Read Layout.jsx ↗</a>
+        </div>
+    </section>
+    <section class="task" id="takeaways" aria-labelledby="takeaways-title">
+        <p class="task-label">Summary</p>
+        <h2 id="takeaways-title">What I learned</h2>
+        <ul class="takeaways">
+            <li><code>&lt;Routes&gt;</code> and <code>&lt;Route path element&gt;</code> decide which component shows for each URL.</li>
+            <li><code>Link</code> and <code>NavLink</code> change pages without reloading; <code>NavLink</code> also marks the active link.</li>
+            <li><code>useParams()</code> reads the <code>:id</code> parts of the URL (always as strings).</li>
+            <li><code>useNavigate()</code> changes page from code, for example after a form is sent.</li>
+            <li>A <code>path="*"</code> route catches every unknown URL for a 404 page.</li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>Dipika Aryal · Computer Engineering, Gachon University</p>
+    <p>Web Programming · Week 13 · Friday</p>
+</footer>
+<script defer src="../js/react-demos.js"></script>
+</body>
+</html>
