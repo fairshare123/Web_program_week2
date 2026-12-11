@@ -414,3 +414,38 @@ footer p { margin: 2px 0; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Terminal output and file viewers (Week 14 Friday) */
+
+pre.terminal {
+  margin: 10px 0 12px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #0b1f1d;
+  color: #d1fae5;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+
+.terminal-label { margin: 12px 0 0; color: var(--muted); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+.file-list { display: grid; gap: 6px; margin: 10px 0 0; }
+
+.file-list details.code summary code { background: none; padding: 0; color: inherit; }
+
+table.grades input { padding: 6px 8px; min-width: 0; }
+
+table.grades input[type="number"] { width: 70px; }
+
+table.grades input[type="text"] { width: 110px; }
+
+table.grades td, table.grades th { padding: 6px 4px; }
+
+.grade { display: inline-block; min-width: 30px; padding: 2px 8px; border-radius: 999px; text-align: center; font-weight: 800; background: var(--mint); color: var(--teal-deep); }
+
+.grade-D, .grade-F { background: var(--danger-soft); color: var(--danger); }
+
+.table-scroll { overflow-x: auto; }

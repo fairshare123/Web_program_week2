@@ -1,0 +1,14 @@
+{
+  "name": "node-lab",
+  "version": "1.0.0",
+  "description": "Week 14 Friday lab: a simple Node.js server with the http module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Dipika Aryal",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

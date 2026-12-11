@@ -1,0 +1,11 @@
+{
+  "name": "grade-calculator",
+  "version": "1.0.0",
+  "description": "Week 14 Friday practice challenge: Student Grade Calculator CLI",
+  "main": "grades.js",
+  "scripts": {
+    "start": "node grades.js"
+  },
+  "author": "Dipika Aryal",
+  "license": "ISC"
+}

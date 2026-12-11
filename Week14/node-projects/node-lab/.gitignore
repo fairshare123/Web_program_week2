@@ -1,0 +1,7 @@
+# Exercise 4: never commit these
+
+# Installed packages: huge, and npm install rebuilds them from package.json
+node_modules/
+
+# Secrets and local settings
+.env

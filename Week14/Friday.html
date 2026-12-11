@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 14 Friday · Node.js | Dipika Aryal</title>
+    <meta name="description" content="Week 14 Friday tasks by Dipika Aryal: a Node.js server lab, a student grade calculator CLI and four Node.js exercises, with real code and real terminal output.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/tasks.css">
+    <!-- Use the same light/dark choice as my homepage -->
+    <script>
+        try {
+            const saved = localStorage.getItem("theme");
+            const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (error) {}
+    </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <a href="../index.html#week14">← Back to my portfolio</a>
+    <button type="button" class="theme-toggle">☾ Dark</button>
+</header>
+
+<main id="main">
+    <span class="tag">Week 14 · Friday</span>
+    <h1 class="page-title">Node<em>.js</em></h1>
+    <p class="intro">This week was about Node.js: running JavaScript outside the browser to read and write files, build a small web server and use npm packages. Every output on this page is real: I ran each script with Node and copied what the terminal printed.</p>
+
+    <section class="checklist" aria-labelledby="checklist-title">
+        <h2 id="checklist-title">Everything for this class</h2>
+        <ol>
+            <li><a href="#lab">Node.js Server (Lab): a simple server</a> <span class="done">✓ done</span></li>
+            <li><a href="#practice-challenge">Practice Challenge: Student Grade Calculator CLI</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-1">Exercise 1: readFileSync vs readFile</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-2">Exercise 2: module.exports vs exports</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-3">Exercise 3: list files with sizes</a> <span class="done">✓ done</span></li>
+            <li><a href="#exercise-4">Exercise 4: node_modules in .gitignore</a> <span class="done">✓ done</span></li>
+            <li><a href="#personal-page">Personal page: Node.js on my site</a> <span class="done">✓ done</span></li>
+        </ol>
+    </section>
+
+    <section class="task" id="lab" aria-labelledby="lab-title">
+        <p class="task-label">Node.js Server (Lab) · 25%</p>
+        <h2 id="lab-title">A simple Node.js server</h2>
+        <p>A server made with only Node's built-in <code>http</code> module. It answers three addresses and gives a 404 for anything else. The port comes from a <code>.env</code> file read by <code>dotenv</code>.</p>
+        <ul class="points">
+            <li><code>GET /</code> → 200 <code>Welcome</code></li>
+            <li><code>GET /time</code> → 200 <code>{"time": "…"}</code> with the current time</li>
+            <li><code>GET /data</code> → 200 with the contents of <code>data.json</code>, read with <code>fs</code> (bonus)</li>
+            <li>Anything else → 404 <code>Not Found</code></li>
+            <li><code>npm start</code> runs <code>node server.js</code> (the "start" script in <code>package.json</code>)</li>
+        </ul>
+        <p><strong>How I built it:</strong> <code>mkdir node-lab</code> → <code>npm init -y</code> → wrote <code>server.js</code> → added the start script → <code>npm install dotenv</code> → put <code>PORT=3000</code> in <code>.env</code>.</p>
+        <div class="file-list">
+            <details class="code"><summary>Show <code>node-lab/server.js</code></summary><pre><code>// Week 14 Friday lab: a simple Node.js server using only the built-in http module.
+// Run:  npm install   (once, installs dotenv)
+//       npm start     (runs node server.js)
+
+require(&quot;dotenv&quot;).config(); // reads PORT from the .env file into process.env
+
+const http = require(&quot;http&quot;);
+const fs = require(&quot;fs/promises&quot;);
+const path = require(&quot;path&quot;);
+
+const PORT = process.env.PORT || 3000;
+
+// Small helper so every answer is sent the same way
+function send(res, status, type, body) {
+  res.writeHead(status, { &quot;Content-Type&quot;: type });
+  res.end(body);
+}
+
+const server = http.createServer(async (req, res) =&gt; {
+  console.log(`${req.method} ${req.url}`); // log every request in the terminal
+
+  if (req.method === &quot;GET&quot; &amp;&amp; req.url === &quot;/&quot;) {
+    return send(res, 200, &quot;text/plain; charset=utf-8&quot;, &quot;Welcome&quot;);
+  }
+
+  if (req.method === &quot;GET&quot; &amp;&amp; req.url === &quot;/time&quot;) {
+    const body = JSON.stringify({ time: new Date().toISOString() });
+    return send(res, 200, &quot;application/json&quot;, body);
+  }
+
+  // Bonus: read a JSON file with fs and return it
+  if (req.method === &quot;GET&quot; &amp;&amp; req.url === &quot;/data&quot;) {
+    try {
+      const raw = await fs.readFile(path.join(__dirname, &quot;data.json&quot;), &quot;utf8&quot;);
+      return send(res, 200, &quot;application/json&quot;, raw);
+    } catch (err) {
+      return send(res, 500, &quot;application/json&quot;, JSON.stringify({ error: &quot;Could not read data.json&quot; }));
+    }
+  }
+
+  // Anything else
+  send(res, 404, &quot;text/plain; charset=utf-8&quot;, &quot;Not Found&quot;);
+});
+
+server.listen(PORT, () =&gt; {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
+</code></pre></details>
+            <details class="code"><summary>Show <code>node-lab/package.json</code></summary><pre><code>{
+  &quot;name&quot;: &quot;node-lab&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;Week 14 Friday lab: a simple Node.js server with the http module&quot;,
+  &quot;main&quot;: &quot;server.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;node server.js&quot;
+  },
+  &quot;author&quot;: &quot;Dipika Aryal&quot;,
+  &quot;license&quot;: &quot;ISC&quot;,
+  &quot;dependencies&quot;: {
+    &quot;dotenv&quot;: &quot;^16.4.5&quot;
+  }
+}
+</code></pre></details>
+            <details class="code"><summary>Show <code>node-lab/.env.example</code></summary><pre><code># Copy this file to .env (which Git ignores) and change the port if you like
+PORT=3000
+</code></pre></details>
+            <details class="code"><summary>Show <code>node-lab/data.json</code></summary><pre><code>{
+  &quot;student&quot;: &quot;Dipika Aryal&quot;,
+  &quot;course&quot;: &quot;Web Programming&quot;,
+  &quot;week&quot;: 14,
+  &quot;topics&quot;: [&quot;Node.js runtime&quot;, &quot;fs module&quot;, &quot;http module&quot;, &quot;npm and package.json&quot;, &quot;environment variables&quot;]
+}
+</code></pre></details>
+        </div>
+        <p class="terminal-label">Real output: starting the server</p>
+        <pre class="terminal"><code>$ npm start
+Server running at http://localhost:3000
+GET /
+GET /time
+GET /data
+GET /other</code></pre>
+        <p class="terminal-label">Real output: testing every address with curl</p>
+        <pre class="terminal"><code>$ # in a second terminal
+$ curl -i http://localhost:3000/
+HTTP/1.1 200 OK
+Content-Type: text/plain; charset=utf-8
+
+Welcome
+
+
+$ curl -i http://localhost:3000/time
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{&quot;time&quot;:&quot;2026-12-11T08:12:23.221Z&quot;}
+
+
+$ curl -i http://localhost:3000/data
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  &quot;student&quot;: &quot;Dipika Aryal&quot;,
+  &quot;course&quot;: &quot;Web Programming&quot;,
+  &quot;week&quot;: 14,
+  &quot;topics&quot;: [&quot;Node.js runtime&quot;, &quot;fs module&quot;, &quot;http module&quot;, &quot;npm and package.json&quot;, &quot;environment variables&quot;]
+}
+
+
+$ curl -i http://localhost:3000/other
+HTTP/1.1 404 Not Found
+Content-Type: text/plain; charset=utf-8
+
+Not Found</code></pre>
+        <p>GitHub Pages can't run Node.js, so the demo below answers in the browser with the <strong>same routes</strong> as <code>server.js</code> (and <code>/data</code> returns my real <code>data.json</code>).</p>
+        <div class="demo"><span class="demo-label">Try the routes</span><div data-demo="server"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the demo's code</summary><pre><code data-source="server"></code></pre></details>
+    </section>
+    <section class="task" id="practice-challenge" aria-labelledby="practice-challenge-title">
+        <p class="task-label">Practice Challenge (Video Lecture) · 25%</p>
+        <h2 id="practice-challenge-title">Student Grade Calculator CLI</h2>
+        <p><code>grades.js</code> reads 5 students from <code>students.json</code>, works out each average, gives a grade (A 90+, B 80+, C 70+, D 60+, F below 60), writes the results to <code>grades.json</code> and prints a table. The 5 students are sample data, as the challenge asks ("you create it").</p>
+        <p>It uses <code>fs/promises</code> with <code>async</code>/<code>await</code> and <code>try</code>/<code>catch</code>, the "best" async pattern from the lecture.</p>
+        <div class="file-list">
+            <details class="code"><summary>Show <code>grade-calculator/grades.js</code></summary><pre><code>// Week 14 Friday practice challenge: Student Grade Calculator CLI
+// Reads students.json, works out each average and grade,
+// writes grades.json and prints a table.
+// Run: node grades.js
+
+const fs = require(&quot;fs/promises&quot;);
+const path = require(&quot;path&quot;);
+
+const INPUT = path.join(__dirname, &quot;students.json&quot;);
+const OUTPUT = path.join(__dirname, &quot;grades.json&quot;);
+
+// A (90+), B (80+), C (70+), D (60+), F (below 60)
+function letterGrade(average) {
+  if (average &gt;= 90) return &quot;A&quot;;
+  if (average &gt;= 80) return &quot;B&quot;;
+  if (average &gt;= 70) return &quot;C&quot;;
+  if (average &gt;= 60) return &quot;D&quot;;
+  return &quot;F&quot;;
+}
+
+function average(scores) {
+  const total = scores.reduce((sum, score) =&gt; sum + score, 0);
+  return Math.round((total / scores.length) * 10) / 10; // one decimal place
+}
+
+// Korean letters take two columns in a terminal, so pad by display width
+function padEnd(text, width) {
+  const displayWidth = [...text].reduce((w, ch) =&gt; w + (/[ᄀ-ᇿ㄰-㆏가-힯]/.test(ch) ? 2 : 1), 0);
+  return text + &quot; &quot;.repeat(Math.max(0, width - displayWidth));
+}
+
+function printTable(results) {
+  const line = &quot;-&quot;.repeat(44);
+  console.log(line);
+  console.log(`${padEnd(&quot;Name&quot;, 10)}${padEnd(&quot;Scores&quot;, 16)}${padEnd(&quot;Avg&quot;, 8)}Grade`);
+  console.log(line);
+  for (const r of results) {
+    console.log(`${padEnd(r.name, 10)}${padEnd(r.scores.join(&quot;, &quot;), 16)}${padEnd(r.average.toFixed(1), 8)}${r.grade}`);
+  }
+  console.log(line);
+}
+
+async function main() {
+  try {
+    const raw = await fs.readFile(INPUT, &quot;utf8&quot;);
+    const students = JSON.parse(raw);
+
+    const results = students.map((student) =&gt; {
+      const avg = average(student.scores);
+      return { name: student.name, scores: student.scores, average: avg, grade: letterGrade(avg) };
+    });
+
+    await fs.writeFile(OUTPUT, JSON.stringify(results, null, 2) + &quot;\n&quot;);
+
+    printTable(results);
+    const classAverage = average(results.map((r) =&gt; r.average));
+    console.log(`Class average: ${classAverage.toFixed(1)}`);
+    console.log(`Saved ${results.length} results to grades.json`);
+  } catch (err) {
+    console.error(&quot;Error:&quot;, err.message);
+    process.exitCode = 1;
+  }
+}
+
+main();
+</code></pre></details>
+            <details class="code"><summary>Show <code>grade-calculator/students.json</code></summary><pre><code>[
+  { &quot;name&quot;: &quot;김민준&quot;, &quot;scores&quot;: [85, 92, 78] },
+  { &quot;name&quot;: &quot;이서연&quot;, &quot;scores&quot;: [95, 88, 97] },
+  { &quot;name&quot;: &quot;박지훈&quot;, &quot;scores&quot;: [72, 65, 80] },
+  { &quot;name&quot;: &quot;최수아&quot;, &quot;scores&quot;: [60, 58, 66] },
+  { &quot;name&quot;: &quot;정하은&quot;, &quot;scores&quot;: [45, 52, 61] }
+]
+</code></pre></details>
+            <details class="code"><summary>Show <code>grade-calculator/grades.json</code></summary><pre><code>[
+  {
+    &quot;name&quot;: &quot;김민준&quot;,
+    &quot;scores&quot;: [
+      85,
+      92,
+      78
+    ],
+    &quot;average&quot;: 85,
+    &quot;grade&quot;: &quot;B&quot;
+  },
+  {
+    &quot;name&quot;: &quot;이서연&quot;,
+    &quot;scores&quot;: [
+      95,
+      88,
+      97
+    ],
+    &quot;average&quot;: 93.3,
+    &quot;grade&quot;: &quot;A&quot;
+  },
+  {
+    &quot;name&quot;: &quot;박지훈&quot;,
+    &quot;scores&quot;: [
+      72,
+      65,
+      80
+    ],
+    &quot;average&quot;: 72.3,
+    &quot;grade&quot;: &quot;C&quot;
+  },
+  {
+    &quot;name&quot;: &quot;최수아&quot;,
+    &quot;scores&quot;: [
+      60,
+      58,
+      66
+    ],
+    &quot;average&quot;: 61.3,
+    &quot;grade&quot;: &quot;D&quot;
+  },
+  {
+    &quot;name&quot;: &quot;정하은&quot;,
+    &quot;scores&quot;: [
+      45,
+      52,
+      61
+    ],
+    &quot;average&quot;: 52.7,
+    &quot;grade&quot;: &quot;F&quot;
+  }
+]
+</code></pre></details>
+        </div>
+        <p class="terminal-label">Real output</p>
+        <pre class="terminal"><code>$ node grades.js
+--------------------------------------------
+Name      Scores          Avg     Grade
+--------------------------------------------
+김민준    85, 92, 78      85.0    B
+이서연    95, 88, 97      93.3    A
+박지훈    72, 65, 80      72.3    C
+최수아    60, 58, 66      61.3    D
+정하은    45, 52, 61      52.7    F
+--------------------------------------------
+Class average: 72.9
+Saved 5 results to grades.json</code></pre>
+        <p>Try it: change any name or score, add or remove students, and the averages and grades update with the same rules as <code>grades.js</code>.</p>
+        <div class="demo"><span class="demo-label">Live calculator</span><div data-demo="grades"><p class="demo-fallback">Loading the live demo…</p></div></div>
+        <details class="code"><summary>Show the demo's code</summary><pre><code data-source="grades"></code></pre></details>
+    </section>
+    <section class="task" id="exercise-1" aria-labelledby="exercise-1-title">
+        <p class="task-label">Study Guide · Exercise 1</p>
+        <h2 id="exercise-1-title">readFileSync vs readFile</h2>
+        <p><code>readFileSync</code> is <strong>synchronous</strong>: Node stops and waits until the whole file is read, so nothing else can run. <code>readFile</code> (or <code>await fsp.readFile</code>) is <strong>asynchronous</strong>: it starts reading and lets Node carry on, then continues when the file is ready. Servers should use the async version so one slow file doesn't block everyone.</p>
+        <p>The proof is the order of the lines: with <code>readFileSync</code> everything is in order, but with <code>await</code> line <strong>B</strong> prints before the file arrives.</p>
+        <div class="file-list">
+            <details class="code"><summary>Show <code>exercises/1-file-reading/compare.js</code></summary><pre><code>// Exercise 1: readFileSync (blocking) vs readFile (non-blocking)
+// Run: node compare.js   and look at the ORDER of the lines.
+
+const fs = require(&quot;fs&quot;);
+const fsp = require(&quot;fs/promises&quot;);
+const path = require(&quot;path&quot;);
+
+const file = path.join(__dirname, &quot;notes.txt&quot;);
+
+console.log(&quot;--- readFileSync ---&quot;);
+console.log(&quot;1. Before reading&quot;);
+const text = fs.readFileSync(file, &quot;utf8&quot;); // everything waits here
+console.log(&quot;2. File says:&quot;, text.trim());
+console.log(&quot;3. After reading (always last)&quot;);
+
+console.log(&quot;--- readFile with await ---&quot;);
+async function readAsync() {
+  console.log(&quot;A. Start reading&quot;);
+  const data = await fsp.readFile(file, &quot;utf8&quot;); // Node is free to do other work
+  console.log(&quot;C. File says:&quot;, data.trim());
+}
+readAsync();
+console.log(&quot;B. This line runs BEFORE the file is ready&quot;);
+</code></pre></details>
+            <details class="code"><summary>Show <code>exercises/1-file-reading/notes.txt</code></summary><pre><code>Node.js reads this file in two different ways.
+</code></pre></details>
+        </div>
+        <p class="terminal-label">Real output</p>
+        <pre class="terminal"><code>$ node compare.js
+--- readFileSync ---
+1. Before reading
+2. File says: Node.js reads this file in two different ways.
+3. After reading (always last)
+--- readFile with await ---
+A. Start reading
+B. This line runs BEFORE the file is ready
+C. File says: Node.js reads this file in two different ways.</code></pre>
+    </section>
+    <section class="task" id="exercise-2" aria-labelledby="exercise-2-title">
+        <p class="task-label">Study Guide · Exercise 2</p>
+        <h2 id="exercise-2-title">module.exports vs exports</h2>
+        <p><code>exports</code> is just a shortcut that points to <code>module.exports</code>. Adding to it works (<code>exports.greet = …</code>). But <em>reassigning</em> it (<code>exports = …</code>) breaks the link, so the file exports an empty object. To export one thing, write <code>module.exports = …</code>.</p>
+        <div class="file-list">
+            <details class="code"><summary>Show <code>exercises/2-commonjs/math-utils.js</code></summary><pre><code>// Exporting several functions: module.exports = { ... }
+function add(a, b) {
+  return a + b;
+}
+
+function average(numbers) {
+  return numbers.reduce((sum, n) =&gt; sum + n, 0) / numbers.length;
+}
+
+module.exports = { add, average };
+</code></pre></details>
+            <details class="code"><summary>Show <code>exercises/2-commonjs/greet-good.js</code></summary><pre><code>// Adding a property to exports works, because exports still points to module.exports
+exports.greet = (name) =&gt; `Hello, ${name}!`;
+</code></pre></details>
+            <details class="code"><summary>Show <code>exercises/2-commonjs/greet-broken.js</code></summary><pre><code>// Reassigning exports BREAKS the link to module.exports, so nothing is exported
+exports = (name) =&gt; `Hello, ${name}!`;
+</code></pre></details>
+            <details class="code"><summary>Show <code>exercises/2-commonjs/app.js</code></summary><pre><code>// Exercise 2: module.exports vs exports
+// Run: node app.js
+
+const { add, average } = require(&quot;./math-utils&quot;);
+console.log(&quot;add(2, 3) =&quot;, add(2, 3));
+console.log(&quot;average([80, 90, 100]) =&quot;, average([80, 90, 100]));
+
+const good = require(&quot;./greet-good&quot;);
+console.log(&quot;greet-good exports:&quot;, good);
+console.log(good.greet(&quot;Dipika&quot;));
+
+const broken = require(&quot;./greet-broken&quot;);
+console.log(&quot;greet-broken exports:&quot;, broken); // {} because exports was reassigned
+console.log(&quot;typeof broken:&quot;, typeof broken);
+</code></pre></details>
+        </div>
+        <p class="terminal-label">Real output</p>
+        <pre class="terminal"><code>$ node app.js
+add(2, 3) = 5
+average([80, 90, 100]) = 90
+greet-good exports: { greet: [Function (anonymous)] }
+Hello, Dipika!
+greet-broken exports: {}
+typeof broken: object</code></pre>
+        <p>See the last two lines: <code>greet-broken.js</code> exported <code>{}</code>, because it reassigned <code>exports</code>.</p>
+    </section>
+    <section class="task" id="exercise-3" aria-labelledby="exercise-3-title">
+        <p class="task-label">Study Guide · Exercise 3</p>
+        <h2 id="exercise-3-title">List every file with its size</h2>
+        <p>Reads a folder with <code>fs.readdir</code>, checks each item with <code>fs.stat</code>, and prints the files and their sizes. It lists its own folder by default, or any folder you give it: <code>node list-files.js ../../node-lab</code>.</p>
+        <div class="file-list">
+            <details class="code"><summary>Show <code>exercises/3-list-files/list-files.js</code></summary><pre><code>// Exercise 3: print every file in a folder with its size
+// Run: node list-files.js            (this folder)
+//      node list-files.js ../../node-lab   (any other folder)
+
+const fs = require(&quot;fs/promises&quot;);
+const path = require(&quot;path&quot;);
+
+async function listFiles(folder) {
+  const names = await fs.readdir(folder);
+  let total = 0;
+
+  for (const name of names.sort()) {
+    const stat = await fs.stat(path.join(folder, name));
+    if (stat.isFile()) {
+      console.log(`${name}: ${stat.size} bytes`);
+      total += stat.size;
+    }
+  }
+  console.log(`Total: ${total} bytes`);
+}
+
+const folder = process.argv[2] || __dirname;
+listFiles(folder).catch((err) =&gt; console.error(&quot;Error:&quot;, err.message));
+</code></pre></details>
+        </div>
+        <p class="terminal-label">Real output</p>
+        <pre class="terminal"><code>$ node list-files.js
+example.txt: 51 bytes
+list-files.js: 700 bytes
+Total: 751 bytes</code></pre>
+        <p class="muted small">On Windows the sizes can be a few bytes bigger, because Git saves Windows line endings (two characters instead of one).</p>
+    </section>
+    <section class="task" id="exercise-4" aria-labelledby="exercise-4-title">
+        <p class="task-label">Study Guide · Exercise 4</p>
+        <h2 id="exercise-4-title">Why node_modules goes in .gitignore</h2>
+        <p><code>node_modules</code> can hold thousands of files and many megabytes, and anyone can rebuild it exactly with <code>npm install</code>, because <code>package.json</code> lists what's needed. Committing it would make the repo huge and slow to clone, and some packages contain files made only for one operating system. <code>.env</code> stays out too, because it can hold secrets.</p>
+        <div class="file-list">
+            <details class="code"><summary>Show <code>node-lab/.gitignore</code></summary><pre><code># Exercise 4: never commit these
+
+# Installed packages: huge, and npm install rebuilds them from package.json
+node_modules/
+
+# Secrets and local settings
+.env
+</code></pre></details>
+        </div>
+        <p>Proof: this site's repo has my <code>node-lab</code> code, but no <code>node_modules</code> folder. Anyone who downloads it runs <code>npm install</code> to get <code>dotenv</code> back.</p>
+    </section>
+    <section class="task" id="personal-page" aria-labelledby="personal-page-title">
+        <p class="task-label">Personal page · 25%</p>
+        <h2 id="personal-page-title">Node.js on my personal page</h2>
+        <p>All the Node.js code lives in my personal site's repo, in <code>Week14/node-projects/</code>, and this page shows every file and its real output. To run them yourself, install Node.js, download the repo, then:</p>
+        <pre class="snippet"><code>cd Week14/node-projects/node-lab
+npm install
+npm start            # then open http://localhost:3000/time
+
+cd ../grade-calculator
+node grades.js</code></pre>
+        <div class="links">
+            <a class="button" href="https://github.com/fairshare123/Web_program_week2/tree/main/Week14/node-projects" target="_blank" rel="noopener">All the Node.js files on GitHub ↗</a>
+            <a class="button ghost" href="Monday.html">Week 14 Monday tasks</a>
+        </div>
+    </section>
+
+    <section class="task" id="takeaways" aria-labelledby="takeaways-title">
+        <p class="task-label">Summary</p>
+        <h2 id="takeaways-title">What I learned</h2>
+        <ul class="takeaways">
+            <li>Node.js runs JavaScript on a computer or server. There's no DOM, but there are modules for files (<code>fs</code>), servers (<code>http</code>) and paths (<code>path</code>).</li>
+            <li><code>require</code> and <code>module.exports</code> share code between files (CommonJS).</li>
+            <li>Async file reading keeps Node free to do other work; <code>async</code>/<code>await</code> with <code>try</code>/<code>catch</code> is the clearest way to write it.</li>
+            <li><code>npm init -y</code> makes <code>package.json</code>; <code>npm install</code> adds packages; <code>npm start</code> runs the start script.</li>
+            <li>Settings like the port go in <code>.env</code>, and <code>.env</code> and <code>node_modules</code> stay out of Git.</li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>Dipika Aryal · Student ID 202539456 · Computer Engineering, Gachon University</p>
+    <p>Web Programming · Week 14 · Friday</p>
+</footer>
+
+<!-- React 18 + htm from a CDN, so the demos run right here on my personal page -->
+<script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script defer src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js" crossorigin></script>
+<script defer src="../js/react-demos.js"></script>
+<script defer src="friday.js"></script>
+</body>
+</html>

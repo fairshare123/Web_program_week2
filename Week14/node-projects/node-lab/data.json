@@ -1,0 +1,6 @@
+{
+  "student": "Dipika Aryal",
+  "course": "Web Programming",
+  "week": 14,
+  "topics": ["Node.js runtime", "fs module", "http module", "npm and package.json", "environment variables"]
+}
